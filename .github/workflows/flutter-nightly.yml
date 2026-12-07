@@ -1,10 +1,16 @@
 name: Flutter Nightly Build
 
 on:
-  schedule:
-    # schedule build every night
-    - cron: "0 0 * * *"
   workflow_dispatch:
+    inputs:
+      client_type:
+        description: 'Tipo di client da generare'
+        required: true
+        default: 'clienti'
+        type: choice
+        options:
+          - clienti
+          - tecnici
 
 jobs:
   run-flutter-nightly-build:
@@ -13,3 +19,4 @@ jobs:
     with:
       upload-artifact: true
       upload-tag: "nightly"
+      client_type: ${{ github.event.inputs.client_type }}
